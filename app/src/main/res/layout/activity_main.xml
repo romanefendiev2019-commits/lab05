@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <!-- ============ ЗАГОЛОВОК ============ -->
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="🏠 Умный дом"
+        android:textColor="#2C3E50"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ============ ПАНЕЛЬ СТАТУСА УСТРОЙСТВ (между titleText и guideline30) ============ -->
+
+    <!-- Фоновые блоки (цепочка) -->
+    <View
+        android:id="@+id/tvBlockBg"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="#E3F2FD"
+        app:layout_constraintBottom_toTopOf="@id/guideline30"
+        app:layout_constraintEnd_toStartOf="@id/audioBlockBg"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titleText" />
+
+    <View
+        android:id="@+id/audioBlockBg"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:background="#F3E5F5"
+        app:layout_constraintBottom_toBottomOf="@id/tvBlockBg"
+        app:layout_constraintEnd_toStartOf="@id/pcBlockBg"
+        app:layout_constraintStart_toEndOf="@id/tvBlockBg"
+        app:layout_constraintTop_toTopOf="@id/tvBlockBg" />
+
+    <View
+        android:id="@+id/pcBlockBg"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:background="#E8F5E9"
+        app:layout_constraintBottom_toBottomOf="@id/tvBlockBg"
+        app:layout_constraintEnd_toStartOf="@id/socketsBlockBg"
+        app:layout_constraintStart_toEndOf="@id/audioBlockBg"
+        app:layout_constraintTop_toTopOf="@id/tvBlockBg" />
+
+    <View
+        android:id="@+id/socketsBlockBg"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:background="#FFF3E0"
+        app:layout_constraintBottom_toBottomOf="@id/tvBlockBg"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/pcBlockBg"
+        app:layout_constraintTop_toTopOf="@id/tvBlockBg" />
+
+    <!-- Текст внутри блоков -->
+    <TextView
+        android:id="@+id/tvBlockText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="📺 ТВ\nВкл"
+        android:textColor="#1C1C1C"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/tvBlockBg"
+        app:layout_constraintEnd_toEndOf="@id/tvBlockBg"
+        app:layout_constraintStart_toStartOf="@id/tvBlockBg"
+        app:layout_constraintTop_toTopOf="@id/tvBlockBg" />
+
+    <TextView
+        android:id="@+id/audioBlockText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="🎵 Аудио\nВкл"
+        android:textColor="#1C1C1C"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/audioBlockBg"
+        app:layout_constraintEnd_toEndOf="@id/audioBlockBg"
+        app:layout_constraintStart_toStartOf="@id/audioBlockBg"
+        app:layout_constraintTop_toTopOf="@id/audioBlockBg" />
+
+    <TextView
+        android:id="@+id/pcBlockText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="🖥️ ПК\nВыкл"
+        android:textColor="#1C1C1C"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/pcBlockBg"
+        app:layout_constraintEnd_toEndOf="@id/pcBlockBg"
+        app:layout_constraintStart_toStartOf="@id/pcBlockBg"
+        app:layout_constraintTop_toTopOf="@id/pcBlockBg" />
+
+    <TextView
+        android:id="@+id/socketsBlockText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="🔌 Розетки\n5/8"
+        android:textColor="#1C1C1C"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/socketsBlockBg"
+        app:layout_constraintEnd_toEndOf="@id/socketsBlockBg"
+        app:layout_constraintStart_toStartOf="@id/socketsBlockBg"
+        app:layout_constraintTop_toTopOf="@id/socketsBlockBg" />
+
+    <!-- ============ НАПРАВЛЯЮЩАЯ 30% ============ -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline30"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.3" />
+
+    <!-- ============ ПАНЕЛЬ ТЕМПЕРАТУРЫ ============ -->
+    <TextView
+        android:id="@+id/tempLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="🌡 Температура"
+        android:textColor="#3498DB"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/guideline50"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/guideline30" />
+
+    <TextView
+        android:id="@+id/tempValue"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="8dp"
+        android:background="#E3F2FD"
+        android:gravity="center"
+        android:padding="8dp"
+        android:text="22°C"
+        android:textSize="48sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@id/tempLabel"
+        app:layout_constraintStart_toStartOf="@id/tempLabel"
+        app:layout_constraintTop_toBottomOf="@id/tempLabel" />
+
+    <!-- ============ ПАНЕЛЬ ОСВЕЩЕНИЯ ============ -->
+    <TextView
+        android:id="@+id/lightLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="💡 Освещение"
+        android:textColor="#F39C12"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/guideline50"
+        app:layout_constraintTop_toTopOf="@id/guideline30" />
+
+    <TextView
+        android:id="@+id/lightValue"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="8dp"
+        android:background="#FFF3E0"
+        android:gravity="center"
+        android:padding="8dp"
+        android:text="75%"
+        android:textSize="48sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@id/lightLabel"
+        app:layout_constraintStart_toStartOf="@id/lightLabel"
+        app:layout_constraintTop_toBottomOf="@id/lightLabel" />
+
+    <!-- ============ НАПРАВЛЯЮЩАЯ 50% ============ -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline50"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <!-- ============ БАРЬЕР ДЛЯ КНОПОК ============ -->
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/buttonBarrier"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="tempValue,lightValue" />
+
+    <!-- ============ ПАНЕЛЬ УПРАВЛЕНИЯ ============ -->
+    <TextView
+        android:id="@+id/controlLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:gravity="center"
+        android:text="🎛 Управление"
+        android:textColor="#27AE60"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/buttonBarrier" />
+
+    <!-- ============ ЦЕПОЧКА КНОПОК ============ -->
+    <Button
+        android:id="@+id/tempUpButton"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="8dp"
+        android:backgroundTint="#E74C3C"
+        android:text="Теплее +"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toStartOf="@id/tempDownButton"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/controlLabel" />
+
+    <Button
+        android:id="@+id/tempDownButton"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_marginEnd="8dp"
+        android:backgroundTint="#3498DB"
+        android:text="Холоднее -"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toStartOf="@id/lightOnButton"
+        app:layout_constraintStart_toEndOf="@id/tempUpButton"
+        app:layout_constraintTop_toTopOf="@id/tempUpButton" />
+
+    <Button
+        android:id="@+id/lightOnButton"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:layout_marginEnd="8dp"
+        android:backgroundTint="#2ECC71"
+        android:text="Включить"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toStartOf="@id/lightOffButton"
+        app:layout_constraintStart_toEndOf="@id/tempDownButton"
+        app:layout_constraintTop_toTopOf="@id/tempUpButton" />
+
+    <Button
+        android:id="@+id/lightOffButton"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:backgroundTint="#E74C3C"
+        android:text="Выключить"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/lightOnButton"
+        app:layout_constraintTop_toTopOf="@id/tempUpButton" />
+
+    <!-- ============ СИСТЕМА БЕЗОПАСНОСТИ ============ -->
+    <View
+        android:id="@+id/securityIndicator"
+        android:layout_width="0dp"
+        android:layout_height="100dp"
+        android:layout_marginTop="32dp"
+        android:background="#2C3E50"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tempUpButton" />
+
+    <TextView
+        android:id="@+id/securityText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:text="🔒 Система безопасности"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/securityIndicator"
+        app:layout_constraintStart_toStartOf="@id/securityIndicator"
+        app:layout_constraintTop_toTopOf="@id/securityIndicator" />
+
+    <Button
+        android:id="@+id/securityButton"
+        android:layout_width="120dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="16dp"
+        android:backgroundTint="#27AE60"
+        android:text="АКТИВНА"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@id/securityIndicator"
+        app:layout_constraintEnd_toEndOf="@id/securityIndicator"
+        app:layout_constraintTop_toTopOf="@id/securityIndicator" />
+
+    <!-- ============ СТАТУСНАЯ ПАНЕЛЬ (существующая) ============ -->
+    <TextView
+        android:id="@+id/statusText"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="16dp"
+        android:gravity="center"
+        android:text="✅ Все системы работают нормально"
+        android:textColor="#27AE60"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/securityIndicator" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
